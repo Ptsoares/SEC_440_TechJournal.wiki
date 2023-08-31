@@ -1,0 +1,1 @@
+Here you will find documentation on the various SEC-440 labs and assignments throughout the Fall 2023 semester. Content will be organized by week, since topics will change as there is no specific linear process in this course. Content that spans multiple weeks will be marked as such and the delimiter  will appear prior to the new section header.
