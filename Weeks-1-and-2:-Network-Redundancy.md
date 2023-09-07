@@ -7,7 +7,11 @@ Anticipated network map (pulled from lab instructions):
 
 The goal of week 1 is to begin setting up the Ubuntu boxes and ensure they can route through the firewalls and out to the internet -- at this time no firewall rules are necessary. VyOS configs should be saved for reference during this process. Additionally, get port forwarding set up and finally, install 2fa on web01. The network itself should be configured to look similar to the example network map above, keeping in consideration that each student has been assigned a specific IP for accessing the WAN or "internet".
 ## Useful Commands and Instructions
-* Step 1 was to power on all boxes and change default account passwords--VM interfaces were set, and this then allows for basic networking to start now that the "physical" layer has been addressed.
+* Step 1 was to power on all boxes and change default account passwords--VM interfaces were set, and this then allows for basic networking to start now that the "physical" layer has been addressed. New privileged users were added on the three Linux boxes to mitigate using the root account when not necessary. Hostnames were adjusted to reflect system purposes, and interfaces were set and labelled on both firewalls according to the network assignments. 
+
+DNS forwarding and NAT were applied to fw01, and the web01 host firewall was updated to allow Apache once the server is upright.  
+
+TBC
 ## Issues and Troubleshooting
 
 ## Reflection
