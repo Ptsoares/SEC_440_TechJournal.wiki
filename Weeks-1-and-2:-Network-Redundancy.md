@@ -15,7 +15,13 @@ At this point, I am able to reach out to the internet from my LAN.
 
 Here's the resource I used for setting up 2FA for web01: [How to Install Google Authenticator on CentOS](https://utho.com/docs/tutorial/how-to-install-google-authenticator-on-centos/)
 
- 
+The next step was to disable root ssh on web01--this involved setting the following within the `/etc/ssh/sshd_config` file: 
+```
+PermitRootLogin no
+``` 
+In my config file, this line was commented out and set to "yes", so I uncommented the line and set the value to `no`.
+
+Next step is to set up port forwarding for the WAN interface so that ssh and http are sent to web01. This involved configuring nat destination rules for port 80 and 22.
 
 TBC
 ## Issues and Troubleshooting
