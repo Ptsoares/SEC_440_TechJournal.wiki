@@ -23,7 +23,8 @@ In my config file, this line was commented out and set to "yes", so I uncommente
 
 Next step is to set up port forwarding for the WAN interface so that ssh and http are sent to web01. This involved configuring nat destination rules for port 80 and 22.
 
-In order to export firewall commands from VyOS, I ran the following command to "clean up" the output:
+In order to export firewall commands from VyOS, I ran the following command to "clean up" the output: 
+
 ```
 show configuration commands | grep -v "syslog global\|ntp\|login\|console\|config\|hw-id\|loopback\|conntrack"
 ```
