@@ -13,6 +13,10 @@ DNS forwarding and NAT were applied to fw01, and the web01 host firewall was upd
 
 At this point, I am able to reach out to the internet from my LAN.
 
+Here's the resource I used for setting up 2FA for web01: [How to Install Google Authenticator on CentOS](https://utho.com/docs/tutorial/how-to-install-google-authenticator-on-centos/)
+
+ 
+
 TBC
 ## Issues and Troubleshooting
 
