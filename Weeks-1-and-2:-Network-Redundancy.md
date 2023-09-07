@@ -11,6 +11,8 @@ The goal of week 1 is to begin setting up the Ubuntu boxes and ensure they can r
 
 DNS forwarding and NAT were applied to fw01, and the web01 host firewall was updated to allow Apache once the server is upright.  
 
+At this point, I am able to reach out to the internet from my LAN.
+
 TBC
 ## Issues and Troubleshooting
 
