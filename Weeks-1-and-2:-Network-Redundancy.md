@@ -46,6 +46,20 @@ While I didn't hit too many configuration issues, it was more difficult than I'd
 
 ## Useful Commands and Instructions
 
+### Configuring VRRP
+```
+set high-availability vrrp group [GROUP_NAME] vrid [ID_NUM]
+```
+```
+set high-availability vrrp group [GROUP_NAME] interface eth[NUM]
+```
+```
+set high-availability vrrp group [GROUP_NAME] address [VIRTUAL_IP]
+```
+```
+set high-availability vrrp group [GROUP_NAME] priority [NUM]
+``` 
+Please note that the priority number must be an integer from 1-255, with 100 being the default, and 1 being lowest priority.
 ## Issues and Troubleshooting
 
 ## Reflection
