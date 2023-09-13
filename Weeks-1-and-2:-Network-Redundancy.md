@@ -33,6 +33,9 @@ Running the following command on VyOS provided me with the configuration command
 ```
 show configuration commands > [FILENAME].txt
 ```
+
+[SFTP Resource](https://www.digitalocean.com/community/tutorials/how-to-use-sftp-to-securely-transfer-files-with-a-remote-server)
+
 ## Issues and Troubleshooting, Reflection
 While I didn't hit too many configuration issues, it was more difficult than I'd initially planned to get back into using VyOS syntax and manage network configuration. A few short Google searches and review of earlier documentation, along with some quick questions of my peers gave me the insight I needed to head in the right direction. Setting up two-factor authentication ended up being more straightforward than I'd planned, and most of the config files required few substantial changes. Most of my time was spent covering the basic security practices such as changing default passwords and adding new user accounts to machines once they were networked. 
 
