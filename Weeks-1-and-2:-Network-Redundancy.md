@@ -59,7 +59,11 @@ set high-availability vrrp group [GROUP_NAME] address [VIRTUAL_IP]
 ```
 set high-availability vrrp group [GROUP_NAME] priority [NUM]
 ``` 
-Please note that the priority number must be an integer from 1-255, with 100 being the default, and 1 being lowest priority.
+Please note that the priority number must be an integer from 1-255, with 100 being the default, and 1 being lowest priority. 
+ 
+[Reference (VyOS Documentation)](https://docs.vyos.io/en/latest/configuration/highavailability/index.html) 
+ 
+Ensure that the groups and vrids are consistent between both redundant machines. Additionally, ensure that the priorities are different, so that there's a set master and backup.
 ## Issues and Troubleshooting
 
 ## Reflection
