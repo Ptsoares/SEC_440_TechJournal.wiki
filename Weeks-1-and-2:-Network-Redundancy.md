@@ -13,8 +13,44 @@ DNS forwarding and NAT were applied to fw01, and the web01 host firewall was upd
 
 At this point, I am able to reach out to the internet from my LAN.
 
-Here's the resource I used for setting up 2FA for web01: [How to Install Google Authenticator on CentOS](https://utho.com/docs/tutorial/how-to-install-google-authenticator-on-centos/)
+### Setting up 2-factor on web01: 
 
+Here's the resource I used for setting up 2FA for web01: [How to Install Google Authenticator on CentOS](https://utho.com/docs/tutorial/how-to-install-google-authenticator-on-centos/) 
+ 
+The steps below outline the process I followed to actually get the 2FA working on my device (note that I actually ssh'd into my web01 box from a ubuntu VM so that I could scan the  QR code later when setting up 2FA, which I recommend):
+ 
+Add the EPEL repository:
+```
+yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+```
+Install Google Authenticator:
+```
+yum install -y google-authenticator pam-devel -y
+```
+Follow the prompts and "yes" the defaults. By running `google-authenticator`, you should be provided with a QR code, which you'll scan with the device (ex. a mobile phone using Google Authenticator) that will act as the 2-factor device. You'll also be provided with emergency codes, which you should store somewhere safe.
+ 
+Next, configure the pam.d file:
+```
+vim /etc/pam.d/sshd
+```
+Within this file, append the following to the bottom of the file:
+```
+auth required pam_google_authenticator.so
+```
+Now enter into the sshd_config file:
+```
+vim /etc/pam.d/sshd
+```
+Inside of this file, uncomment the line that says:
+```
+#ChallengeResponseAuthentication no
+```
+And change the `no` to a `yes`. Restart ssh with:
+```
+service sshd restart
+``` 
+The next time you SSH into the web01 box, you should be prompted to enter your password, and then the two-factor code!
+### Disable Root SSH on web01
 The next step was to disable root ssh on web01--this involved setting the following within the `/etc/ssh/sshd_config` file: 
 ```
 PermitRootLogin no
