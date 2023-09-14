@@ -43,10 +43,12 @@ While I didn't hit too many configuration issues, it was more difficult than I'd
 
 # Week 2
 ## Overview
-
+The goal of week 2 was to get VRRP established and test effectiveness by shutting down the primary firewall while maintaining operability--this lead to configuring VRRP on both firewalls, changing the default gateways on dependent boxes, and adding the virtual IPs. The secondary firewall configs used very similar (almost identical) configurations to the primary firewall, paying close attention to IPs.
 ## Useful Commands and Instructions
-
-### Configuring VRRP
+The main instructions for this week were to configure VRRP. Once the virtual IPs were established, I went through each box on the LAN and WAN and changed the default gateway to the virtual IP for that firewall interface, and added the other two IP addresses to the DNS server IPs, so that there were three IPs in total (both firewall IPs and the virtual IP from VRRP).
+### Configuring VRRP 
+ 
+The following is an example setup that configures VRRP for the machines. The key with the VRRP setup is to ensure you set the proper interfaces and remain consistent with your group names. Please reference the [firewall configs](https://github.com/Ptsoares/SEC_440_TechJournal/blob/main/Project_1_fw01.txt) for a better applied example.
 ```
 set high-availability vrrp group [GROUP_NAME] vrid [ID_NUM]
 ```
@@ -61,9 +63,9 @@ set high-availability vrrp group [GROUP_NAME] priority [NUM]
 ``` 
 Please note that the priority number must be an integer from 1-255, with 100 being the default, and 1 being lowest priority. 
  
-[Reference (VyOS Documentation)](https://docs.vyos.io/en/latest/configuration/highavailability/index.html) 
+Finally, here is a [Reference (VyOS Documentation)](https://docs.vyos.io/en/latest/configuration/highavailability/index.html) that I used when configuring my firewall if further examples/options are helpful.
  
 Ensure that the groups and vrids are consistent between both redundant machines. Additionally, ensure that the priorities are different, so that there's a set master and backup.
 ## Issues and Troubleshooting
-
+During this process my biggest troubleshooting situation was remembering which interfaces to use, how to delete entries in VyOS after they've been committed (to correct errors), and using the virtual IPs for testing purposes so that I could prove the firewall redundancy was working as expected.
 ## Reflection
