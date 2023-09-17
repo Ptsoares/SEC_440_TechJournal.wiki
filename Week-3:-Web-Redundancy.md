@@ -18,6 +18,4 @@ keepalived on ha01 and ha02
 
 Update NAT, etc. to point to haproxy VRRP IP
 
-----------
-
 NETPLAN Config: https://netplan.readthedocs.io/en/latest/examples/
