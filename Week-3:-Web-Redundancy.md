@@ -14,6 +14,8 @@ web02 config (HTTPD, basic config, customize web01 and web02 page)
 
 HAproxy	load balance web01 and web02 (curl for testing, ss -tlpn for binding) 
 
+[Using HAproxy Guide](https://www.haproxy.com/documentation/hapee/latest/high-availability/active-standby/)
+
 keepalived on ha01 and ha02	 
 
 Update NAT, etc. to point to haproxy VRRP IP
