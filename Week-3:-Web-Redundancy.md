@@ -14,9 +14,11 @@ web02 config (HTTPD, basic config, customize web01 and web02 page)
 
 HAproxy	load balance web01 and web02 (curl for testing, ss -tlpn for binding) 
 
-[Using HAproxy Guide](https://www.haproxy.com/documentation/hapee/latest/high-availability/active-standby/)
+[Using HAproxy Guide](https://www.digitalocean.com/community/tutorials/how-to-set-up-highly-available-haproxy-servers-with-keepalived-and-reserved-ips-on-ubuntu-14-04)
 
-keepalived on ha01 and ha02	 
+keepalived on ha01 and ha02
+
+[Reference on keepalived](https://www.questioncomputer.com/how-to-install-and-lab-keepalived-on-ubuntu-20-04-and-rocky-linux-8-5/)	 
 
 Update NAT, etc. to point to haproxy VRRP IP
 
