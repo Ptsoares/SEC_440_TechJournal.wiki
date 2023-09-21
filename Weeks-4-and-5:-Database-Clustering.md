@@ -41,7 +41,12 @@ sudo mariadb-secure-installation
 ```
 From here, you'll want to allow unix_socket authentication, and then you can change the root password. Remove the anonymous user, allow remote SSH (this depends on the context), don't remove the test database, and reload the privilege tables. 
  
-Next, you can test that the changes were applied effectively by running `sudo mysql -u root -p` where you'll verify with your Ubuntu account and then login to root using the newly set password. This should work on the other servers in the cluster (and it's also a good verification that the cluster is working as expected).
+Next, you can test that the changes were applied effectively by running `sudo mysql -u root -p` where you'll verify with your Ubuntu account and then login to root using the newly set password. This should work on the other servers in the cluster (and it's also a good verification that the cluster is working as expected). 
+ 
+## Load Balancing with HAproxy
+ 
+Note (left off here):
+**Make sure to set the port to 3306 in HAproxy and add new frontend and backend sections on the HAproxy servers.**
 
 # Issues and Troubleshooting
 Initially I was having issues connecting via hostname from my databases, however, once I added the virtual IPs to the DNS forwarding rules on VyOS, i was able to reach out to the internet via hostname instead of just IP.
