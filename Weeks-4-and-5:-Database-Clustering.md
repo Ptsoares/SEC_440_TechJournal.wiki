@@ -10,8 +10,26 @@
 > Have web servers point to the HAproxy virtual IP that sends out to the backend servers 
  
 # Useful Commands and Instructions
-Step one in the lab was to set the database server interfaces to the LAN, then update the netplan config file on each database, change the default user's password, and add another user (on each database). 
+Step one in the lab was to set the database server interfaces to the LAN, then update the netplan config file on each database, change the default user's password, and add another user (on each database).  
  
+Next step is to install MariaDB:
+```
+sudo apt install mariadb-server
+```
+This already has the `galera-4` package, so it doesn't need to be installed. 
+ 
+Please see the config file in the week 4 folder for the Galera cluster config, shown [here](https://github.com/Ptsoares/SEC_440_TechJournal/tree/main/Week%204) 
+ 
+These configs preexist once MariaDB is installed on the boxes, and are located at `/etc/mysql/mariadb.conf.d/60-galera.cnf` 
+ 
+**KEY NOTE**: It is CRITICAL that there aren't any binds set to the loopback address (127.0.0.1). Within the `mariadb.conf.d` directory, run the following command to look for anywhere that the loopback is referenced as a bind, and comment out the reference to avoid conflicts:
+```
+grep -H 127.0.0.1 ./*
+```
+
+Keep in mind that the node name and node address should be DIFFERENT on each server, but the cluster name should be the SAME on each server. Make sure to list each of the addresses on each server as well. 
+
+In order to start the cluster, you will need to run `sudo systemctl stop mariadb` and then `sudo galera_new_cluster` on the "seed" node **ONLY**. The other nodes simply need to run a `sudo systemctl restart mariadb` and assuming the configs are correct, they will join the seed node in the cluster.
 
 # Issues and Troubleshooting
 Initially I was having issues connecting via hostname from my databases, however, once I added the virtual IPs to the DNS forwarding rules on VyOS, i was able to reach out to the internet via hostname instead of just IP.
