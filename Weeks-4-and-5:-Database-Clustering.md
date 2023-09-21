@@ -31,7 +31,17 @@ grep -H 127.0.0.1 ./*
 
 Keep in mind that the node name and node address should be DIFFERENT on each server, but the cluster name should be the SAME on each server. Make sure to list each of the addresses on each server as well. 
 
-In order to start the cluster, you will need to run `sudo systemctl stop mariadb` and then `sudo galera_new_cluster` on the "seed" node **ONLY**. The other nodes simply need to run a `sudo systemctl restart mariadb` and assuming the configs are correct, they will join the seed node in the cluster.
+In order to start the cluster, you will need to run `sudo systemctl stop mariadb` and then `sudo galera_new_cluster` on the "seed" node **ONLY**. The other nodes simply need to run a `sudo systemctl restart mariadb` and assuming the configs are correct, they will join the seed node in the cluster. 
+ 
+## Verification
+ 
+To verify that the cluster is up and running, enter `sudo mysql -u root` into the terminal and it will enter you into MariaDB. You'll be prompted to authenticate with your Ubuntu user. Since we haven't set the root password for the database, let's do that now too. Run the following:
+```
+sudo mariadb-secure-installation
+```
+From here, you'll want to allow unix_socket authentication, and then you can change the root password. Remove the anonymous user, allow remote SSH (this depends on the context), don't remove the test database, and reload the privilege tables. 
+ 
+Next, you can test that the changes were applied effectively by running `sudo mysql -u root -p` where you'll verify with your Ubuntu account and then login to root using the newly set password. This should work on the other servers in the cluster (and it's also a good verification that the cluster is working as expected).
 
 # Issues and Troubleshooting
 Initially I was having issues connecting via hostname from my databases, however, once I added the virtual IPs to the DNS forwarding rules on VyOS, i was able to reach out to the internet via hostname instead of just IP.
