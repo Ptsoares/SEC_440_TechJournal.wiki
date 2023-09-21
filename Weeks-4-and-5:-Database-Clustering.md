@@ -44,7 +44,7 @@ From here, you'll want to allow unix_socket authentication, and then you can cha
 Next, you can test that the changes were applied effectively by running `sudo mysql -u root -p` where you'll verify with your Ubuntu account and then login to root using the newly set password. This should work on the other servers in the cluster (and it's also a good verification that the cluster is working as expected). 
  
 ## Load Balancing with HAproxy
-Now that we have the cluster set up, it's important to set up load balancing with HAproxy--since there are already two HAproxy servers, this is a simple matter of updating the configuration files and restarting the HAproxy service. The updated config files can be located [here]() for reference. Once you've updated and saved each of the config files, make sure to restart the service to apply changes with `sudo systemctl restart haproxy`.
+Now that we have the cluster set up, it's important to set up load balancing with HAproxy--since there are already two HAproxy servers, this is a simple matter of updating the configuration files and restarting the HAproxy service. The updated config files can be located [here](https://github.com/Ptsoares/SEC_440_TechJournal/tree/main/Week%204) for reference. Once you've updated and saved each of the config files, make sure to restart the service to apply changes with `sudo systemctl restart haproxy`.
 **Make sure to set the port to 3306 in HAproxy and add new frontend and backend sections on the HAproxy servers.**
 
 # Issues and Troubleshooting
