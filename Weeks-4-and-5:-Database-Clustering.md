@@ -18,7 +18,9 @@ sudo apt install mariadb-server
 ```
 This already has the `galera-4` package, so it doesn't need to be installed. 
  
-Please see the config file in the week 4 folder for the Galera cluster config, shown [here](https://github.com/Ptsoares/SEC_440_TechJournal/tree/main/Week%204) 
+Please see the config file in the week 4 folder for the Galera cluster config, shown [here](https://github.com/Ptsoares/SEC_440_TechJournal/tree/main/Week%204)  
+ 
+The documentation I referenced when setting up Galera can be found [here](https://www.linuxbabe.com/mariadb/galera-cluster-ubuntu)
  
 These configs preexist once MariaDB is installed on the boxes, and are located at `/etc/mysql/mariadb.conf.d/60-galera.cnf` 
  
