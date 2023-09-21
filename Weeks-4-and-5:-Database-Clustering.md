@@ -10,6 +10,8 @@
 > Have web servers point to the HAproxy virtual IP that sends out to the backend servers 
  
 # Useful Commands and Instructions
+Step one in the lab was to set the database server interfaces to the LAN, then update the netplan config file on each database, change the default user's password, and add another user (on each database). 
+ 
 
 # Issues and Troubleshooting
 
