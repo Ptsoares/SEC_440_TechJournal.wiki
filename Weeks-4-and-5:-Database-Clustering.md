@@ -158,7 +158,9 @@ Return to the settings file and location the section titled ALLOWED_HOSTS and ad
  
 ![image](https://github.com/Ptsoares/SEC_440_TechJournal/assets/71037439/8034683b-08b5-4ff6-8fd5-a5f1dd5fb79f) 
   
-Add `/admin` to the URL to see the login prompt. 
+Add `/admin` to the URL to see the login prompt. Once logging in, your page should look like this:
+ 
+![image](https://github.com/Ptsoares/SEC_440_TechJournal/assets/71037439/74d768f9-c26c-4aa3-adc9-2ac9fc14c8de)
 
 The next step is to verify and test redundancy. **RESUME_HERE**
 
