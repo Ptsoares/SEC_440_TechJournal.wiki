@@ -54,7 +54,8 @@ Initially I was having issues connecting via hostname from my databases, however
 The goal of the second part of this lab is to set up a redundant web application. For this project, I have chosen to configure Django for my backend. 
  
 The steps below will walk through the setup and configuration. 
-# Useful Commands and Instructions
+# Useful Commands and Instructions 
+## Creating and Testing a New Database
 On u1, start by signing into your mysql/mariadb database:
 ```
 mysql -u root -p
@@ -85,4 +86,41 @@ mysql -h [DB_ADDRESS] -u [REMOTE_USER] -p [DB_NAME]
 ```
 If you are prompted to enter a password and then see `MariaDB [DB_NAME]>` your test is sucessful. 
  
-Repeat this process from one of the web servers to ensure proper remote connection.
+Repeat this process from one of the web servers to ensure proper remote connection. Note that on the CentOS based machine/web server, simply install `mysql` and that will be the equivalent of having the `mariadb-client` on Ubuntu. 
+## Install Django within a Virtual Environment
+Returning to u1, install the python virtual environment (note that you may need to install `pip`): 
+```
+sudo pip install virtualenv
+```
+From here, create a directory to hold the django project:
+```
+mkdir ~/[PROJECT_DIR]
+```
+```
+cd ~/[PROJECT_DIR]
+```
+Now, create a virtual environment to store the project's python requirements with:
+```
+virtualenv [django_project_env]
+``` 
+Let's activate the virtual environment:
+```
+source [django_project_env]/bin/activate
+``` 
+Your prompt should change to look something like this:
+![image](https://github.com/Ptsoares/SEC_440_TechJournal/assets/71037439/a68d647d-7d38-42e4-be31-7a7850522dee) 
+ 
+Once the virtual environment is active, install django with pip:
+```
+pip install django
+```
+Now we can start a django project within our project directory. This will create a subdirectory with the same name that holds the code and create a management script:
+```
+django-admin startproject [DIR_NAME] .
+```
+## Configuring the Django Database Settings
+Open the config file:
+```
+sudo vim ~/[DIR_NAME]/[DIR_NAME]/settings.py
+```
+Near the bottom there's a `DATABASES` section that must be updated to reflect MariaDB as the database instead of SQLite. The updated configuration file can be found [here]().
