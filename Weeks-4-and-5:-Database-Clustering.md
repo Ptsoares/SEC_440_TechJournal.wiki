@@ -49,4 +49,30 @@ Now that we have the cluster set up, it's important to set up load balancing wit
 
 # Issues and Troubleshooting
 Initially I was having issues connecting via hostname from my databases, however, once I added the virtual IPs to the DNS forwarding rules on VyOS, i was able to reach out to the internet via hostname instead of just IP.
-# 
+# Database Clustering 
+ 
+The goal of the second part of this lab is to set up a redundant web application. For this project, I have chosen to configure Django for my backend. 
+ 
+The steps below will walk through the setup and configuration. 
+# Useful Commands and Instructions
+On u1, start by signing into your mysql/mariadb database:
+```
+mysql -u root -p
+```
+Once in the monitor, we first want to create a database:
+```
+CREATE DATABASE [DB_NAME] CHARACTER SET UTF8;
+```
+Next, we're going to create a database user (in this case I'm creating a remote user with wildcard access):
+```
+CREATE USER [NEW_USER]@% IDENTIFIED BY '[PASSWD]';
+```
+Change the privileges for access:
+```
+GRANT ALL PRIVILEGES ON [DB_NAME].* TO [NEW_USER]@%;
+```
+Flush the changes to make them available immediately:
+```
+FLUSH PRIVILEGES;
+```
+Finally, `exit` out and test connectivity through the haproxy box (Attempt a remote login using the new user).
