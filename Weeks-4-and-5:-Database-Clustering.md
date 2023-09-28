@@ -69,7 +69,7 @@ CREATE USER '[NEW_USER]'@'%' IDENTIFIED BY '[PASSWD]';
 ```
 Change the privileges for access:
 ```
-GRANT ALL PRIVILEGES ON [DB_NAME].* TO [NEW_USER]@%;
+GRANT ALL PRIVILEGES ON [DB_NAME].* TO [NEW_USER]@'%';
 ```
 Flush the changes to make them available immediately:
 ```
