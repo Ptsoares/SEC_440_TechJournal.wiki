@@ -75,4 +75,14 @@ Flush the changes to make them available immediately:
 ```
 FLUSH PRIVILEGES;
 ```
-Finally, `exit` out and test connectivity through the haproxy box (Attempt a remote login using the new user).
+Finally, `exit` out and test connectivity through the haproxy box (Attempt a remote login using the new user). To do this, start by installing the `mariadb-client` on one of the haproxy boxes and run the following command:
+```
+sudo apt install mariadb-client
+```
+And then test the command with:
+```
+mysql -h [DB_ADDRESS] -u [REMOTE_USER] -p [DB_NAME]
+```
+If you are prompted to enter a password and then see `MariaDB [DB_NAME]>` your test is sucessful. 
+ 
+Repeat this process from one of the web servers to ensure proper remote connection.
