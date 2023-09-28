@@ -54,7 +54,9 @@ Initially I was having issues connecting via hostname from my databases, however
 The goal of the second part of this lab is to set up a redundant web application. For this project, I have chosen to configure Django for my backend. 
  
 The steps below will walk through the setup and configuration. 
-# Useful Commands and Instructions 
+# Useful Commands and Instructions  
+ 
+[This](https://www.digitalocean.com/community/tutorials/how-to-use-mariadb-with-your-django-application-on-centos-7) is the documentation I referenced for this portion of the project.
 ## Creating and Testing a New Database
 On u1, start by signing into your mysql/mariadb database:
 ```
@@ -155,6 +157,8 @@ Host was disallowed, which means that the address(es) needed to be added to the 
 Return to the settings file and location the section titled ALLOWED_HOSTS and add the server node IPs, following the standard config format. From here, re-run the `makemigrations` and `migrate` commands before running the `runserver` command again. You should be able to browse successfully, and see the following page: 
  
 ![image](https://github.com/Ptsoares/SEC_440_TechJournal/assets/71037439/8034683b-08b5-4ff6-8fd5-a5f1dd5fb79f) 
- 
+  
+Add `/admin` to the URL to see the login prompt. 
+
 The next step is to verify and test redundancy. **RESUME_HERE**
 
