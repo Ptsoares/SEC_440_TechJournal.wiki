@@ -130,6 +130,31 @@ Near the bottom there's a `DATABASES` section that must be updated to reflect Ma
 ## Migrate the Database and Test your Project
 The following will set up the initial database structure. If not already, `cd` into the project directory before running the following:
 ```
-python manage.py makemigrations
-python manage.py migrate
+sudo python3 manage.py makemigrations
+sudo python3 manage.py migrate
+``` 
+ 
+**Note that due to an error in the `makemigrations` command, I changed the host variable within the settings file to reflect `localhost` instead of `%`** 
+ 
+After creating the database structure, create an administrative account:
 ```
+sudo python3 manage.py createsuperuser
+``` 
+You'll be prompted to enter a username (blank defaults to "root"), email (can bypass with "Enter") and a password (must be at least eight characters). You should see the message "Superuser created successfully". 
+ 
+Set up the Django development server:
+```
+sudo python3 manage.py runserver 0.0.0.0:8000
+```
+Now, browse to the Server IP (server node IP) and port 8000 to reach the default Django root page:
+```
+http://[SERVER_IP]:8000
+```
+Host was disallowed, which means that the address(es) needed to be added to the ALLOWED_HOSTS section. 
+ 
+Return to the settings file and location the section titled ALLOWED_HOSTS and add the server node IPs, following the standard config format. From here, re-run the `makemigrations` and `migrate` commands before running the `runserver` command again. You should be able to browse successfully, and see the following page: 
+ 
+![image](https://github.com/Ptsoares/SEC_440_TechJournal/assets/71037439/8034683b-08b5-4ff6-8fd5-a5f1dd5fb79f) 
+ 
+The next step is to verify and test redundancy. **RESUME_HERE**
+
