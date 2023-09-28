@@ -127,3 +127,9 @@ Near the bottom there's a `DATABASES` section that must be updated to reflect Ma
  
 ![image](https://github.com/Ptsoares/SEC_440_TechJournal/assets/71037439/7b6fd419-42dd-499d-912c-fc6b7687c984)
 
+## Migrate the Database and Test your Project
+The following will set up the initial database structure. If not already, `cd` into the project directory before running the following:
+```
+python manage.py makemigrations
+python manage.py migrate
+```
