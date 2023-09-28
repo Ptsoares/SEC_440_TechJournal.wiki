@@ -123,4 +123,7 @@ Open the config file:
 ```
 sudo vim ~/[DIR_NAME]/[DIR_NAME]/settings.py
 ```
-Near the bottom there's a `DATABASES` section that must be updated to reflect MariaDB as the database instead of SQLite. The updated configuration file can be found [here]().
+Near the bottom there's a `DATABASES` section that must be updated to reflect MariaDB as the database instead of SQLite. The updated configuration file can be found [here](). Below is also a screenshot of the updated portion of the config file: 
+ 
+![image](https://github.com/Ptsoares/SEC_440_TechJournal/assets/71037439/7b6fd419-42dd-499d-912c-fc6b7687c984)
+
