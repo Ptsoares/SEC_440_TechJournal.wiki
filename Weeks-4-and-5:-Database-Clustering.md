@@ -65,7 +65,7 @@ CREATE DATABASE [DB_NAME] CHARACTER SET UTF8;
 ```
 Next, we're going to create a database user (in this case I'm creating a remote user with wildcard access):
 ```
-CREATE USER [NEW_USER]@% IDENTIFIED BY '[PASSWD]';
+CREATE USER '[NEW_USER]'@'%' IDENTIFIED BY '[PASSWD]';
 ```
 Change the privileges for access:
 ```
