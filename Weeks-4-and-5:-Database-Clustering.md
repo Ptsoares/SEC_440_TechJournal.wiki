@@ -90,7 +90,7 @@ If you are prompted to enter a password and then see `MariaDB [DB_NAME]>` your t
  
 Repeat this process from one of the web servers to ensure proper remote connection. Note that on the CentOS based machine/web server, simply install `mysql` and that will be the equivalent of having the `mariadb-client` on Ubuntu. 
 ## Install Django within a Virtual Environment
-Returning to u1, install the python virtual environment (note that you may need to install `pip`): 
+On your WEB SERVER, install the python virtual environment (note that you may need to install `pip`): 
 ```
 sudo pip install virtualenv
 ```
