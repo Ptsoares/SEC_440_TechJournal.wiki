@@ -89,7 +89,10 @@ mysql -h [DB_ADDRESS] -u [REMOTE_USER] -p [DB_NAME]
 If you are prompted to enter a password and then see `MariaDB [DB_NAME]>` your test is sucessful. 
  
 Repeat this process from one of the web servers to ensure proper remote connection. Note that on the CentOS based machine/web server, simply install `mysql` and that will be the equivalent of having the `mariadb-client` on Ubuntu. 
-## Install Django within a Virtual Environment
+ 
+## Installing WordPress
+
+## Install Django within a Virtual Environment (Scrapped, changed course, however, works for the most part)
 On your WEB SERVER, install the python virtual environment (note that you may need to install `pip`): 
 ```
 sudo pip install virtualenv
