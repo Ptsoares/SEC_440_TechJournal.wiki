@@ -112,7 +112,7 @@ source [django_project_env]/bin/activate
 Your prompt should change to look something like this:
 ![image](https://github.com/Ptsoares/SEC_440_TechJournal/assets/71037439/a68d647d-7d38-42e4-be31-7a7850522dee) 
  
-Once the virtual environment is active, install django with pip (note that a potential dependency to install `mysqlclient` is to run `sudo apt install pkg-config` first:
+Once the virtual environment is active, install django with pip (note that a potential dependency to install `mysqlclient` is to run `sudo apt install pkg-config`,`pip install wheel`, and `sudo apt install libmysqlclient-dev default-libmysqlclient-dev` first:
 ```
 pip install django mysqlclient
 ```
