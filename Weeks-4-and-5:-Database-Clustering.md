@@ -92,7 +92,7 @@ Repeat this process from one of the web servers to ensure proper remote connecti
  
 ## Installing WordPress
 
-![image](https://github.com/Ptsoares/SEC_440_TechJournal/assets/71037439/2fd14046-598a-4c52-809d-3af211799319)
+![image](https://github.com/Ptsoares/SEC_440_TechJournal/assets/71037439/f3b62045-4a48-4e45-861b-43a829ea6476)
 
 
 ## Install Django within a Virtual Environment (Scrapped, changed course, however, works for the most part)
