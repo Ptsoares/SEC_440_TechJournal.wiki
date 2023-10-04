@@ -93,7 +93,8 @@ Repeat this process from one of the web servers to ensure proper remote connecti
 ## Installing WordPress
 
 ![image](https://github.com/Ptsoares/SEC_440_TechJournal/assets/71037439/f3b62045-4a48-4e45-861b-43a829ea6476)
-
+ 
+Had to install a newer version of PHP in order to get WordPress working, used this [Documentation](https://www.ezeelogin.com/kb/article/how-to-upgrade-php-to-7-2-on-centos-282.html)
 
 ## Install Django within a Virtual Environment (Scrapped, changed course, however, works for the most part)
 On your WEB SERVER, install the python virtual environment (note that you may need to install `pip`): 
