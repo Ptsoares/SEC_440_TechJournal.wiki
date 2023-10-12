@@ -4,7 +4,9 @@ The AWS system will be able to:
 * access your LAN web server (or pool) via http 
 * The LAN system xubuntu-lan can access HTTP on port 8080 on the AWS ubuntu peer through the Wireguard tunnel 
 # Useful Commands and Instructions
-Setting up the pub/priv keys: [resource](https://www.digitalocean.com/community/tutorials/how-to-set-up-wireguard-on-ubuntu-22-04) 
+Setting up the pub/priv keys: [resource](https://www.digitalocean.com/community/tutorials/how-to-set-up-wireguard-on-ubuntu-22-04)  
+ 
+WG Commands [resource](https://www.wireguard.com/quickstart/)
  
 Note that the address used here is for the Ubuntulan box, the AWS Ubuntu Peer is a .1 address
 ```
