@@ -91,6 +91,63 @@ If you are prompted to enter a password and then see `MariaDB [DB_NAME]>` your t
 Repeat this process from one of the web servers to ensure proper remote connection. Note that on the CentOS based machine/web server, simply install `mysql` and that will be the equivalent of having the `mariadb-client` on Ubuntu. 
 
 ## Using PHP to create a web page that accesses the database
+In order to access the database that we created, we must create PHP and HTML files that allow users of the webserver to access database content. The general process for this was to configure and test web01 before copying over the same files onto web02 and repeating the test, then ensuring that the content was accessible regardless of if one of the web servers, databases, load balancers, or routers was down.
+### Setting up basic PHP content on web01
+Install dependencies:
+```
+sudo yum install php php-mysql
+sudo systemctl restart httpd.service
+```
+Test that PHP is working as intended by adding a file in `/var/www/html` called `info.php` that has the following content:
+```
+<?php
+phpinfo();
+?>
+```
+Restart apache, and then browse to the web server with `/info.php` appended to the address. You should see a PHP webpage with specifications of your server. 
+### Creating a MySQL Database
+Login to the database:
+```
+mysql -u root -p
+```
+Show existing databases, and then create a new database, verify new DB was created:
+```
+SHOW DATABASES;
+CREATE DATABASE [DB_NAME];
+SHOW DATABASES;
+```
+Enter the new database:
+```
+USE [DB_NAME];
+```
+Then, use the `CREATE TABLE` command to create a table within the database. The following is an example from the lab for reference purposes:
+```
+CREATE TABLE cats
+(
+  id              INT unsigned NOT NULL AUTO_INCREMENT, # Unique ID for the record
+  name            VARCHAR(150) NOT NULL,                # Name of the cat
+  owner           VARCHAR(150) NOT NULL,                # Owner of the cat
+  birth           DATE NOT NULL,                        # Birthday of the cat
+  PRIMARY KEY     (id)                                  # Make the id the primary key
+);
+```
+Here are some additional references:
+* [Data Types](http://dev.mysql.com/doc/refman/5.7/en/data-types.html)
+* [Primary Keys](http://dev.mysql.com/doc/refman/5.7/en/optimizing-primary-keys.html)
+* [Comments](http://dev.mysql.com/doc/refman/5.7/en/comments.html)
+
+Use the `SHOW TABLES` and the `DESCRIBE` command to verify proper table creation and format:
+```
+SHOW TABLES;
+DESCRIBE [TABLE_NAME];
+```
+If you decide to/need to insert more values: [Reference](http://dev.mysql.com/doc/refman/5.7/en/insert.html)
+ 
+Exit MySQL. 
+ 
+From here, you're going to need to create a HTML and a PHP file that will communicate with one another in order to serve information from the database. Please see my example files [here](https://github.com/Ptsoares/SEC_440_TechJournal/tree/main/Week%204) for reference. Note that I've changed out sensitive information with variables, so make sure to update them as needed. 
+ 
+Once the files have been created, attempt to browse to the `[WEB_SERVER]/[FILE].html` page-you should be able to access the prompt, and request and receive data. If you cannot, there are some built-in error handling elements within my PHP file. Uncomment them to see if the query is being handled as expected, and if you see an output that's only a number, that means you have a syntax error in that line of your PHP file. 
 
 ### Creating a redundant web02 page to act as failover
 I sent the PHP and HTML files from web01 to web02 using `rsync`. The command below was executed from the local directory where the files we wanted to transfer to web02 were stored in web01, make note of this!
