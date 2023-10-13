@@ -92,24 +92,26 @@ Repeat this process from one of the web servers to ensure proper remote connecti
 
 ## Using PHP to create a web page that accesses the database
 
-Sending the PHP and HTML files from web01 to web02 using `rsync`. The command below was executed from the local directory where the files we wanted to transfer to web02 were stored in web01, make note of this!
+### Creating a redundant web02 page to act as failover
+I sent the PHP and HTML files from web01 to web02 using `rsync`. The command below was executed from the local directory where the files we wanted to transfer to web02 were stored in web01, make note of this!
 ```
 rsync -a [FILE_NAME] [WEB02_USER]@[WEB02_IP]:/var/www/html
 ``` 
 
 [rsync reference](https://www.digitalocean.com/community/tutorials/how-to-use-rsync-to-sync-local-and-remote-directories) 
 
-## Installing WordPress
+Once the files were in the proper location on web02, I ensured that the dependencies were installed (apache, mysql), and then ensured that selinux wasn't blocking database connection, by running the following command (must be run as root):
+```
+setsebool -P httpd_can_network_connect_db on
+```
 
-Digital Ocean [Reference](https://www.digitalocean.com/community/tutorials/how-to-install-wordpress-on-centos-7)
- 
-Additional [Reference](https://www.linode.com/docs/guides/configure-wordpress-remote-database/)
+After restarting Apache, it was time to test connectivity. When browsing directly to the IP of web02 (from the LAN box), I was able to interact with the web server just like how web01 is behaving. To further test this theory, I shut down web01 and attempted to access the page through the virtual IP (10.0.6.10) and I still had access from the LAN box. I then attempted to connect from the WAN, using the virtual IP and the literal router IP, and both provided the expected access. This left testing the redundancy from outside the router, and shutting down a router, load balancer, database, and web server. Thankfully, everything remained operational, meaning that there's redundancy established on each of the connection points!
 
-![image](https://github.com/Ptsoares/SEC_440_TechJournal/assets/71037439/f3b62045-4a48-4e45-861b-43a829ea6476)
- 
-Had to install a newer version of PHP in order to get WordPress working, used this [Documentation](https://www.ezeelogin.com/kb/article/how-to-upgrade-php-to-7-2-on-centos-282.html) 
- 
-Had to install mysqli on both web servers, here is the [Documentation](https://serverfault.com/questions/826211/enabling-mysqli-extension-on-centos-server)
+***
+
+> **Please note** that the following section involves configuring Django (instead of just using PHP). I completed that configuration on an Ubuntu box, however, I was unable to complete the configuration on a CentOS 7 box due to version conflicts. The information found below should therefore be taken as such (i.e. limited to Ubuntu), and is not in scope for this project compared to the documentation shown above. The reflection at the end of this project page is accurate.
+
+***
 
 ## Install Django within a Virtual Environment (Scrapped, changed course, however, works for the most part)
 On your WEB SERVER, install the python virtual environment (note that you may need to install `pip`): 
@@ -184,5 +186,6 @@ Add `/admin` to the URL to see the login prompt. Once logging in, your page shou
  
 ![image](https://github.com/Ptsoares/SEC_440_TechJournal/assets/71037439/74d768f9-c26c-4aa3-adc9-2ac9fc14c8de)
 
-The next step is to verify and test redundancy. **RESUME_HERE**
+# Reflection
+This lab was perhaps the largest test of patience, troubleshooting, and perseverance in the cyber security program for me to date. I ended up going through four separate project iterations, beginning with Django, trying WordPress, returning to Django, and finally settling on PHP. There were numerous stuck points associated with version conflicts, out-of-date VMs, permissions issues, typos, general oversights, and conceptual misunderstandings that resulted in a drawn-out process I hope not to repeat. Fortunately, I managed to arrive at a working conclusion and I've learned many things along the way. I appreciate all of the patience, support, and flexibility offered by my peers, professor, and myself. This exercise is a lesson in why security shortcuts are often taken, and it's apparent that in order to avoid them, we must all approach configuration with great intention and particularity. 
 
