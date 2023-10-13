@@ -89,7 +89,13 @@ mysql -h [DB_ADDRESS] -u [REMOTE_USER] -p [DB_NAME]
 If you are prompted to enter a password and then see `MariaDB [DB_NAME]>` your test is sucessful. 
  
 Repeat this process from one of the web servers to ensure proper remote connection. Note that on the CentOS based machine/web server, simply install `mysql` and that will be the equivalent of having the `mariadb-client` on Ubuntu. 
- 
+
+## Using PHP to create a web page that accesses the database
+
+Sending the PHP and HTML files from web01 to web02 using `rsync`. The command below was executed from the local directory where the files we wanted to transfer to web02 were stored in web01, make note of this!
+```
+rsync -a [FILE_NAME] [WEB02_USER]@[WEB02_IP]:/var/www/html
+```
 ## Installing WordPress
 
 Digital Ocean [Reference](https://www.digitalocean.com/community/tutorials/how-to-install-wordpress-on-centos-7)
