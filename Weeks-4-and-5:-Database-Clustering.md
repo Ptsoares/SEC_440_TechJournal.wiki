@@ -95,7 +95,10 @@ Repeat this process from one of the web servers to ensure proper remote connecti
 Sending the PHP and HTML files from web01 to web02 using `rsync`. The command below was executed from the local directory where the files we wanted to transfer to web02 were stored in web01, make note of this!
 ```
 rsync -a [FILE_NAME] [WEB02_USER]@[WEB02_IP]:/var/www/html
-```
+``` 
+
+[rsync reference](https://www.digitalocean.com/community/tutorials/how-to-use-rsync-to-sync-local-and-remote-directories) 
+
 ## Installing WordPress
 
 Digital Ocean [Reference](https://www.digitalocean.com/community/tutorials/how-to-install-wordpress-on-centos-7)
