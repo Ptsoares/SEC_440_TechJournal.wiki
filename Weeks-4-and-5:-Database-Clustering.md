@@ -93,10 +93,11 @@ Repeat this process from one of the web servers to ensure proper remote connecti
 ## Using PHP to create a web page that accesses the database
 In order to access the database that we created, we must create PHP and HTML files that allow users of the webserver to access database content. The general process for this was to configure and test web01 before copying over the same files onto web02 and repeating the test, then ensuring that the content was accessible regardless of if one of the web servers, databases, load balancers, or routers was down.
 ### Setting up basic PHP content on web01
-Install dependencies:
+Install and configure dependencies (note that the last command must be run as root):
 ```
 sudo yum install php php-mysql
 sudo systemctl restart httpd.service
+setsebool -P httpd_can_network_connect_db on
 ```
 Test that PHP is working as intended by adding a file in `/var/www/html` called `info.php` that has the following content:
 ```
