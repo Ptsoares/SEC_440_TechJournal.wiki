@@ -30,11 +30,12 @@ Format it as follows:
  
 In the same directory, create a file called `webapp.py`. See my example in the [Week 8](https://github.com/Ptsoares/SEC_440_TechJournal/tree/main/Week%208) folder.
 ## Step 3: Monitor the OAuth process using Firefox Developer mode
-
+When browsing to the loopback address at port 5000, you can examine the "network" tab in developer mode and see the communications. In the request parameters, you'll see authentication information, so it's important not to demonstrate an example of this!
 ## Step 4: Create an OAuth “prod” app on Github
+Now it's time to set up OAuth with our EC2. This will apply the concept we just got working locally. 
 
 ## Step 5: Clone and update the Flask app to an AWS EC2 instance - and configure to use the OAuth “Prod” app
 
 # Issues and Troubleshooting
-
+The initial issue I faced in this lab involved installing packages on the WAN box--since the device wasn't running any other services, a fresh VM fixed the issue. It appeared that the `source.list` file was corrupted, and after a couple of reversion attempts it became more prudent to take this approach.
 # Reflection
