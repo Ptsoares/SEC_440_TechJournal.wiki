@@ -17,6 +17,18 @@ Install the virtual environment package:
 pip3 install virtualenvwrapper
 ```
 
+```
+mkdir oauthlab
+```
+Create a json file:
+```
+creds.json
+```
+Format it as follows:
+
+![image](https://github.com/Ptsoares/SEC_440_TechJournal/assets/71037439/9f40a2e2-7a36-4cbc-8606-157c70bb7200)
+ 
+In the same directory, create a file called `webapp.py`. See my example in the [Week 8](https://github.com/Ptsoares/SEC_440_TechJournal/tree/main/Week%208) folder.
 ## Step 3: Monitor the OAuth process using Firefox Developer mode
 
 ## Step 4: Create an OAuth “prod” app on Github
