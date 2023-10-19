@@ -3,6 +3,9 @@
 # Useful Commands and Instructions
 ## Step 1: Create an OAuth “test” app on Github
 
+![image](https://github.com/Ptsoares/SEC_440_TechJournal/assets/71037439/757cbada-da4b-45a0-a1ce-fd149363c8a6)
+
+
 ## Step 2: Configure a Flask webapp on xubuntu-wan that uses the Github OAuth “Test” app
 
 ## Step 3: Monitor the OAuth process using Firefox Developer mode
