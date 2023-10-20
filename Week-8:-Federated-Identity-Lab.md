@@ -1,5 +1,5 @@
 # Overview
-
+...
 # Useful Commands and Instructions
 ## Step 1: Create an OAuth “test” app on Github
 Under setting in GitHub on your account, find **developer settings** and in this window there will be an OAuth page--create an application, and fill out the fields as shown below. After this has been created, you'll be given a Client ID and you'll need to generate a Client secret (make sure to copy this somewhere safe since you'll need it later): 
@@ -35,7 +35,15 @@ When browsing to the loopback address at port 5000, you can examine the "network
 Now it's time to set up OAuth with our EC2. This will apply the concept we just got working locally. 
 
 ## Step 5: Clone and update the Flask app to an AWS EC2 instance - and configure to use the OAuth “Prod” app
+I copied my [webapp.py]() file over to the new VM, in addition to the creds.json file (updated to reflect the new GitHub OAuth I created for the EC2 instance). Please note that the `webapp.py` file was updated with the following changes:
+ 
+![image](https://github.com/Ptsoares/SEC_440_TechJournal/assets/71037439/3e34764a-74ad-4d37-b62a-88af0272bc0f)
+ 
+The following were the settings for the new OAuth configured for the EC2 instance: 
 
+![image](https://github.com/Ptsoares/SEC_440_TechJournal/assets/71037439/ddfd770a-e1c3-4f1a-b503-d0e330cfb868)
+ 
 # Issues and Troubleshooting
-The initial issue I faced in this lab involved installing packages on the WAN box--since the device wasn't running any other services, a fresh VM fixed the issue. It appeared that the `source.list` file was corrupted, and after a couple of reversion attempts it became more prudent to take this approach.
+The initial issue I faced in this lab involved installing packages on the WAN box--since the device wasn't running any other services, a fresh VM fixed the issue. It appeared that the `source.list` file was corrupted, and after a couple of reversion attempts it became more prudent to take this approach. The next stumbling block was using the incorrect username when attempting to access the EC2 instance--since I didn't have the username set as `ubuntu` and instead was attempting to login with `ec2-user` I was getting a "Permission denied (Public Key)" error. Once I identified the error, it was a quick fix.
 # Reflection
+...
