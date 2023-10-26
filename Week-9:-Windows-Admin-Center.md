@@ -29,6 +29,7 @@ Another worthwhile tool within WAC is that you can remotely access PowerShell in
 The last step we explored in the lab was using a remote desktop to view wks01 from WAC (this was browsed to on fs01 for testing purposes). The first issue you'll need to account for is that the existing permissions and firewall rules won't let you do this by default, you'll need to create a Group Policy Object (GPO) to "fix" the issue. Once that is set up (as shown in the tutorial below), you'll need to log out of the workstation locally so that you can access the workstation through a remote desktop.
 
 [GPO to "fix" Windows Admin Center](https://server-essentials.com/support/windows-admin-center-connection-error-winrm-cannot-complete-the-operation)
+
 # Issues and Troubleshooting
 During this lab, I had to double-check older documentation I had on domain joining since there were a couple of small hiccups that slowed me down at first with domain joining the workstation and fs01. Once I got past those small issues (it primarily involved pointing the DNS server to the ad01 IP), I spent more time researching how to set up a GPO to fix the WAC access to the workstation issue. Once I found the documentation shown above, I was able to edit the firewall rule and get WinRM configured properly so that things worked as expected.
 # Reflection
