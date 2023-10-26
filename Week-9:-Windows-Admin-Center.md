@@ -6,7 +6,15 @@ The early steps of this lab entail configuring the new machines--this means netw
 
 The key element of this lab is to set up and use Windows Admin Center, so that will be the focus of this section:
 
-I was having issues using Internet Explorer to install Chrome on fs01, if you're having the same issue, run the following command in PowerShell that will populate a text file with the PowerShell command needed to install Chrome through PowerShell. Copy this command and run it in PowerShell as an admin, and you'll have Chrome on the device. From here, open "Server Manager" on fs01. You'll get the Windows Admin Center pop-up, and instead of x'ing it out like normal, click on the "more information" link. Using this link, you will see an option to install Windows Admin Center. Clicking this will download a .msi file on your device, which you can then run and follow the installer prompts. Defaults are okay. **Make sure that you've networked and domain joined your device first!**.
+I was having issues using Internet Explorer to install Chrome on fs01, if you're having the same issue, run the following command in PowerShell that will populate a text file with the PowerShell command needed to install Chrome through PowerShell.
+```
+Invoke-WebRequest -Uri "https://pastebin.com/raw/xfyXFqaN" -OutFile filename.txt
+```
+Copy this command and run it in PowerShell as an admin, and you'll have Chrome on the device. Here's the raw data from that URL if you'd rather do it yourself:
+```
+$LocalTempDir = $env:TEMP; $ChromeInstaller = "ChromeInstaller.exe"; (new-object System.Net.WebClient).DownloadFile('http://dl.google.com/chrome/install/375.126/chrome_installer.exe', "$LocalTempDir\$ChromeInstaller"); & "$LocalTempDir\$ChromeInstaller" /silent /install; $Process2Monitor = "ChromeInstaller"; Do { $ProcessesFound = Get-Process | ?{$Process2Monitor -contains $_.Name} | Select-Object -ExpandProperty Name; If ($ProcessesFound) { "Still running: $($ProcessesFound -join ', ')" | Write-Host; Start-Sleep -Seconds 2 } else { rm "$LocalTempDir\$ChromeInstaller" -ErrorAction SilentlyContinue -Verbose } } Until (!$ProcessesFound)
+```
+From here, open "Server Manager" on fs01. You'll get the Windows Admin Center pop-up, and instead of x'ing it out like normal, click on the "more information" link. Using this link, you will see an option to install Windows Admin Center. Clicking this will download a .msi file on your device, which you can then run and follow the installer prompts. Defaults are okay. **Make sure that you've networked and domain joined your device first!**.
 
 Now, (if not already installed) install Google Chrome on wks01. 
 
