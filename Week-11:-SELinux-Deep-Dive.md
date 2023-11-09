@@ -21,6 +21,11 @@ sudo passwd switcheduser
 sudo passwd guestuser
 sudo passwd restricteduser
 ```
+ 
+Examining context types for a file (afternavigating to the directory that hosts the file (alternatively, use the absolute path):
+
+![image](https://github.com/Ptsoares/SEC_440_TechJournal/assets/71037439/af1cb688-0496-4f96-80cf-5fb2453cdfdf)
+
 # Issues and Troubleshooting
 
 # Questions / Reflection
