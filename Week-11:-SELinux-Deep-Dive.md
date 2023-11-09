@@ -40,7 +40,7 @@ Inside the `/etc/httpd/conf.d/userdir.conf` file, change `disabled` to `enabled`
  
 ![image](https://github.com/Ptsoares/SEC_440_TechJournal/assets/71037439/f3548e9f-f81f-4d52-939a-9002d0dcd0db)
  
-
+Restart Apache.
 # Issues and Troubleshooting
 
 # Questions / Reflection
