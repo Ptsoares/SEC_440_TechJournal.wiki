@@ -32,6 +32,10 @@ https://man7.org/linux/man-pages/man8/restorecon.8.html
 
 https://www.oreilly.com/library/view/centos-quick-start/9781789344875/cc8fda7a-4bd6-4f67-9bc9-6abbc65e9c3a.xhtml#:~:text=Using%20the%20restorecon%20command%20is,set%20in%20the%20SELinux%20policy.
 
+### Setting up Userdir with machines using SELinux
+ 
+https://dev.to/mvinhas/how-to-apache-userdir-with-selinux-installed-2afk
+
 
 # Issues and Troubleshooting
 
