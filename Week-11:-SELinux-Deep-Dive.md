@@ -41,6 +41,11 @@ Inside the `/etc/httpd/conf.d/userdir.conf` file, change `disabled` to `enabled`
 ![image](https://github.com/Ptsoares/SEC_440_TechJournal/assets/71037439/f3548e9f-f81f-4d52-939a-9002d0dcd0db)
  
 Restart Apache.
+
+Changing folder permissions (need to go in as the user and create the `public_html` dir and `index.html` file before running these commands) and adjusting SELinux: 
+ 
+![image](https://github.com/Ptsoares/SEC_440_TechJournal/assets/71037439/25d92edc-0756-4a23-a381-fefcf6c0da5c)
+
 # Issues and Troubleshooting
 
 # Questions / Reflection
