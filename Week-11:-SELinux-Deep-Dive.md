@@ -8,9 +8,7 @@ Temporarily disable the 2FA on the web server by commenting out the following li
 
 Prerequisite commands to set up SELinux (should be included & enabled by default):
 ```
-sudo yum install policycoreutils policycoreutils-python-utils 
-selinux-policy selinux-policy-targeted libselinux-utils 
-setroubleshoot-server setools setools-console mcstrans
+sudo yum install policycoreutils policycoreutils-python-utils selinux-policy selinux-policy-targeted libselinux-utils setroubleshoot-server setools setools-console mcstrans
 ```
 
 # Issues and Troubleshooting
