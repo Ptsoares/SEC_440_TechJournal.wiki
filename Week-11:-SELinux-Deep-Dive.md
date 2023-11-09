@@ -12,14 +12,14 @@ sudo yum install policycoreutils policycoreutils-python-utils selinux-policy sel
 ```
 Add the following users and then add passwords for each:
 ```
-adduser regularuser
-adduser switcheduser
-adduser guestuser
-adduser restricteduser
-passwd regularuser
-passwd switcheduser
-passwd guestuser
-passwd restricteduser
+sudo adduser regularuser
+sudo adduser switcheduser
+sudo adduser guestuser
+sudo adduser restricteduser
+sudo passwd regularuser
+sudo passwd switcheduser
+sudo passwd guestuser
+sudo passwd restricteduser
 ```
 # Issues and Troubleshooting
 
