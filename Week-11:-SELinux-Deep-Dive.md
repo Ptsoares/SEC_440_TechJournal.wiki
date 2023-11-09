@@ -10,7 +10,17 @@ Prerequisite commands to set up SELinux (should be included & enabled by default
 ```
 sudo yum install policycoreutils policycoreutils-python-utils selinux-policy selinux-policy-targeted libselinux-utils setroubleshoot-server setools setools-console mcstrans
 ```
-
+Add the following users and then add passwords for each:
+```
+adduser regularuser
+adduser switcheduser
+adduser guestuser
+adduser restricteduser
+passwd regularuser
+passwd switcheduser
+passwd guestuser
+passwd restricteduser
+```
 # Issues and Troubleshooting
 
 # Questions / Reflection
