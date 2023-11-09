@@ -45,6 +45,10 @@ Restart Apache.
 Changing folder permissions (need to go in as the user and create the `public_html` dir and `index.html` file before running these commands) and adjusting SELinux: 
  
 ![image](https://github.com/Ptsoares/SEC_440_TechJournal/assets/71037439/25d92edc-0756-4a23-a381-fefcf6c0da5c)
+ 
+NOTE: Run the following command instead of `chcon` for the changes to be persistent (survive a reboot)
+
+![image](https://github.com/Ptsoares/SEC_440_TechJournal/assets/71037439/1ca36dec-5984-45a3-86fe-2ab469af9728)
 
 # Issues and Troubleshooting
 
