@@ -36,6 +36,10 @@ https://www.oreilly.com/library/view/centos-quick-start/9781789344875/cc8fda7a-4
  
 https://dev.to/mvinhas/how-to-apache-userdir-with-selinux-installed-2afk
 
+Inside the `/etc/httpd/conf.d/userdir.conf` file, change `disabled` to `enabled` on the first circled line shown below, and uncomment the second circled line: 
+ 
+![image](https://github.com/Ptsoares/SEC_440_TechJournal/assets/71037439/f3548e9f-f81f-4d52-939a-9002d0dcd0db)
+ 
 
 # Issues and Troubleshooting
 
